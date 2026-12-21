@@ -1,0 +1,690 @@
+openapi: 3.0.3
+info:
+  title: EnterpriseX API
+  version: 1.0.0
+  description: |
+    Base path /api/v1. Auth: Bearer access token (15 min) from /auth/login or /auth/demo; refresh token is an httpOnly cookie.
+    Money is integer paise (INR). Errors look like {error:{code,message,requestId}}. Postings (goods receipt, shipment, sales invoice, payment) require an
+    Idempotency-Key header; repeating a key returns 200 with alreadyExisted=true instead of posting again.
+    Lists accept page and limit (max 100). Rate limits: auth 60/min, AI 30/min per user.
+    State machines: PO draft>pending_approval>approved>partially_received>received>billed (rejected/cancelled);
+    SO draft>confirmed>partially_shipped>shipped>invoiced; bill posted>paid|void; GRN posted>reversed; period open<>closed.
+    Common error codes: VALIDATION 400, UNAUTHORIZED 401, ROLE_NOT_ALLOWED / APPROVAL_LIMIT / SELF_APPROVAL / WAREHOUSE_SCOPE 403, NOT_FOUND 404,
+    INVALID_STATE / PERIOD_CLOSED / INSUFFICIENT_STOCK / DUPLICATE_INVOICE / ALREADY_BILLED 409, OVER_RECEIPT / OVER_SHIPMENT / MATCH_FAILED / CREDIT_LIMIT / OVERPAYMENT / JOURNAL_UNBALANCED 422, RATE_LIMITED 429, SERVICE_UNAVAILABLE / AI_DISABLED 503.
+servers: [{ url: /api/v1 }]
+security: [{ bearer: [] }]
+paths:
+  /accounts:
+    get:
+      summary: GET /accounts
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /accounts
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /vendors:
+    get:
+      summary: GET /vendors
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /vendors
+      description: 'Allowed roles: procurement, finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /customers:
+    get:
+      summary: GET /customers
+      description: 'Allowed roles: sales, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /customers
+      description: 'Allowed roles: sales, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /items:
+    get:
+      summary: GET /items
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /items
+      description: 'Allowed roles: procurement, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /warehouses:
+    get:
+      summary: GET /warehouses
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /purchase-orders:
+    get:
+      summary: GET /purchase-orders
+      description: 'Allowed roles: procurement, warehouse, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /purchase-orders
+      description: 'Allowed roles: procurement, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /purchase-orders/{id}:
+    get:
+      summary: GET /purchase-orders/{id}
+      description: 'Allowed roles: procurement, warehouse, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /purchase-orders/{id}/submit:
+    post:
+      summary: POST /purchase-orders/{id}/submit
+      description: 'Allowed roles: procurement, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /purchase-orders/{id}/cancel:
+    post:
+      summary: POST /purchase-orders/{id}/cancel
+      description: 'Allowed roles: procurement, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /approvals:
+    get:
+      summary: GET /approvals
+      description: 'Allowed roles: manager, finance, admin, procurement.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /approvals/{id}/{decision}:
+    post:
+      summary: POST /approvals/{id}/{decision}
+      description: 'Allowed roles: manager, finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /stock:
+    get:
+      summary: GET /stock
+      description: 'Allowed roles: warehouse, procurement, sales, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /stock-ledger:
+    get:
+      summary: GET /stock-ledger
+      description: 'Allowed roles: warehouse, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /goods-receipts:
+    get:
+      summary: GET /goods-receipts
+      description: 'Allowed roles: warehouse, procurement, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /goods-receipts
+      description: 'Allowed roles: warehouse, admin.'
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 80 } }
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /goods-receipts/{id}/reverse:
+    post:
+      summary: POST /goods-receipts/{id}/reverse
+      description: 'Allowed roles: warehouse, finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /bills:
+    get:
+      summary: GET /bills
+      description: 'Allowed roles: finance, procurement, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /bills
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /bills/{id}/void:
+    post:
+      summary: POST /bills/{id}/void
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /sales-orders:
+    get:
+      summary: GET /sales-orders
+      description: 'Allowed roles: sales, warehouse, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /sales-orders
+      description: 'Allowed roles: sales, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /sales-orders/{id}:
+    get:
+      summary: GET /sales-orders/{id}
+      description: 'Allowed roles: sales, warehouse, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /sales-orders/{id}/confirm:
+    post:
+      summary: POST /sales-orders/{id}/confirm
+      description: 'Allowed roles: sales, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /shipments:
+    post:
+      summary: POST /shipments
+      description: 'Allowed roles: warehouse, admin.'
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 80 } }
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /sales-invoices:
+    get:
+      summary: GET /sales-invoices
+      description: 'Allowed roles: sales, finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /sales-invoices
+      description: 'Allowed roles: finance, admin.'
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 80 } }
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /payments:
+    get:
+      summary: GET /payments
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /payments
+      description: 'Allowed roles: finance, admin.'
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 8, maxLength: 80 } }
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /journal-entries:
+    get:
+      summary: GET /journal-entries
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+    post:
+      summary: POST /journal-entries
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /journal-entries/{id}:
+    get:
+      summary: GET /journal-entries/{id}
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /periods:
+    get:
+      summary: GET /periods
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /periods/{period}/{action}:
+    post:
+      summary: POST /periods/{period}/{action}
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /audit:
+    get:
+      summary: GET /audit
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/dashboard:
+    get:
+      summary: GET /reports/dashboard
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/trial-balance:
+    get:
+      summary: GET /reports/trial-balance
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/pnl:
+    get:
+      summary: GET /reports/pnl
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/balance-sheet:
+    get:
+      summary: GET /reports/balance-sheet
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/ar-aging:
+    get:
+      summary: GET /reports/ar-aging
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/ap-aging:
+    get:
+      summary: GET /reports/ap-aging
+      description: 'Allowed roles: finance, manager, admin, procurement.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/stock-valuation:
+    get:
+      summary: GET /reports/stock-valuation
+      description: 'Allowed roles: warehouse, finance, manager, admin, procurement.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /reports/integrity:
+    get:
+      summary: GET /reports/integrity
+      description: 'Allowed roles: finance, manager, admin.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /finance/reconcile:
+    post:
+      summary: POST /finance/reconcile
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /finance/verify-ledger:
+    post:
+      summary: POST /finance/verify-ledger
+      description: 'Allowed roles: finance, admin.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /ai/ask:
+    post:
+      summary: POST /ai/ask
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /ai/{id}/feedback:
+    post:
+      summary: POST /ai/{id}/feedback
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /ai/reorder-proposal:
+    get:
+      summary: GET /ai/reorder-proposal
+      description: 'Allowed roles: any signed-in user.'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/login:
+    post:
+      summary: POST /auth/login
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/config:
+    get:
+      summary: GET /auth/config
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/demo:
+    post:
+      summary: POST /auth/demo
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/refresh:
+    post:
+      summary: POST /auth/refresh
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/logout:
+    post:
+      summary: POST /auth/logout
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '201': { description: Created }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+  /auth/me:
+    get:
+      summary: GET /auth/me
+      description: 'Allowed roles: public (me: any signed-in user).'
+      responses:
+        '200': { description: OK }
+        '400': { $ref: '#/components/responses/Err' }
+        '401': { $ref: '#/components/responses/Err' }
+        '403': { $ref: '#/components/responses/Err' }
+        '409': { $ref: '#/components/responses/Err' }
+        '422': { $ref: '#/components/responses/Err' }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Err:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: object, properties: { code: { type: string }, message: { type: string }, requestId: { type: string } } }

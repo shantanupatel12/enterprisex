@@ -1,0 +1,15 @@
+# Render allows one free Postgres per account. EnterpriseX shares your existing database using its own schema (DB_SCHEMA=enterprisex).
+# Keep the service in the SAME REGION as that database and paste its INTERNAL database URL into DATABASE_URL when asked.
+services:
+  - type: web
+    name: enterprisex
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /ready
+    envVars:
+      - { key: DATABASE_URL, sync: false }
+      - { key: DB_SCHEMA, value: enterprisex }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: DEMO_MODE, value: "true" }

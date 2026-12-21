@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "note": "The assistant is read-only. These are the only data sources it can reach; there is no write, SQL, URL or shell tool.",
+  "tools": [
+    { "name": "stock_summary", "kind": "read", "scope": "stock", "roles": ["warehouse","procurement","sales","finance","manager","admin"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "open_purchase_orders", "kind": "read", "scope": "purchase", "roles": ["procurement","warehouse","finance","manager","admin"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "pending_approvals", "kind": "read", "scope": "pending", "roles": ["manager","finance","admin","procurement"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "receivables", "kind": "read", "scope": "receivables", "roles": ["finance","manager","admin"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "payables", "kind": "read", "scope": "payables", "roles": ["finance","manager","admin","procurement"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "sales_orders_in_progress", "kind": "read", "scope": "sales", "roles": ["sales","finance","manager","admin"], "input": {"type":"object","additionalProperties":false,"properties":{}}, "timeoutMs": 5000 },
+    { "name": "reorder_proposal", "kind": "proposal", "scope": "procurement", "roles": ["procurement","admin"], "writes": false, "note": "Returns a suggestion. The human presses 'Create draft PO', which calls the normal POST /purchase-orders (audited with viaAi=true) and still needs normal approval." }
+  ]
+}

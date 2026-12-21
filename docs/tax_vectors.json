@@ -1,0 +1,177 @@
+[
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 1,
+     "unit": 100,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 100,
+   "tax": 18,
+   "total": 118
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 3,
+     "unit": 333,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 999,
+   "tax": 180,
+   "total": 1179
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 7,
+     "unit": 1999,
+     "bps": 1200
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 13993,
+   "tax": 1679,
+   "total": 15672
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 1,
+     "unit": 5,
+     "bps": 5000
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 5,
+   "tax": 3,
+   "total": 8
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 10,
+     "unit": 4200000,
+     "bps": 1800
+    },
+    {
+     "qty": 20,
+     "unit": 850000,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 59000000,
+   "tax": 10620000,
+   "total": 69620000
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 1,
+     "unit": 1,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 1,
+   "tax": 0,
+   "total": 1
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 2,
+     "unit": 25,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 50,
+   "tax": 9,
+   "total": 59
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 100,
+     "unit": 90900,
+     "bps": 1800
+    },
+    {
+     "qty": 100,
+     "unit": 45000,
+     "bps": 1800
+    },
+    {
+     "qty": 200,
+     "unit": 26000,
+     "bps": 1200
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 18790000,
+   "tax": 3070200,
+   "total": 21860200
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 1,
+     "unit": 0,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 0,
+   "tax": 0,
+   "total": 0
+  }
+ },
+ {
+  "input": {
+   "lines": [
+    {
+     "qty": 999999,
+     "unit": 1000000000,
+     "bps": 1800
+    }
+   ]
+  },
+  "expected": {
+   "subtotal": 999999000000000,
+   "tax": 179999820000000,
+   "total": 1179998820000000
+  }
+ }
+]

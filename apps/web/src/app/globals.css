@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme { --color-brand-50:#eef0ff; --color-brand-100:#dfe3ff; --color-brand-500:#5b5bf0; --color-brand-600:#4740d6; --color-brand-700:#3730a8; --color-ink:#14163a; --color-paper:#f6f6fb; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-soft { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-600 disabled:opacity-50; }
+  .field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .chip { @apply inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600; }
+}

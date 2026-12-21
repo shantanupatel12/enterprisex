@@ -1,0 +1,6 @@
+# Ledger rules, migrations, prompts and tools need an owner review (Assessment 10).
+/apps/api/src/lib/erp.ts      @shantanupatel12
+/apps/api/db/                  @shantanupatel12
+/services/analytics/app/       @shantanupatel12
+/docs/tax_vectors.json         @shantanupatel12
+/ai/                           @shantanupatel12

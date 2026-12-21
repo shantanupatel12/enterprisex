@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set in .env}", POSTGRES_DB: enterprisex }
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d enterprisex"], interval: 3s, retries: 20 }
+  finance:
+    build: ./services/analytics
+    environment: { PY_SERVICE_KEY: "${PY_SERVICE_KEY:?set in .env}" }
+  app:
+    build: .
+    ports: ["4000:4000"]
+    depends_on: { db: { condition: service_healthy }, finance: { condition: service_started } }
+    environment:
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/enterprisex
+      JWT_SECRET: ${JWT_SECRET:?set in .env}
+      PY_SERVICE_URL: http://finance:8000
+      PY_SERVICE_KEY: ${PY_SERVICE_KEY}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+volumes: { dbdata: {} }

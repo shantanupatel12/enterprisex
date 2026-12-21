@@ -1,0 +1,856 @@
+{
+ "info": {
+  "name": "EnterpriseX",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:4000/api/v1"
+  },
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "GET /accounts",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/accounts",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "POST /accounts",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/accounts",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /vendors",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/vendors",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "POST /vendors",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/vendors",
+    "description": "Allowed roles: procurement, finance, admin"
+   }
+  },
+  {
+   "name": "GET /customers",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/customers",
+    "description": "Allowed roles: sales, finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /customers",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/customers",
+    "description": "Allowed roles: sales, admin"
+   }
+  },
+  {
+   "name": "GET /items",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/items",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "POST /items",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/items",
+    "description": "Allowed roles: procurement, admin"
+   }
+  },
+  {
+   "name": "GET /warehouses",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/warehouses",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "GET /purchase-orders",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/purchase-orders",
+    "description": "Allowed roles: procurement, warehouse, finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /purchase-orders/{id}",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/purchase-orders/:id",
+    "description": "Allowed roles: procurement, warehouse, finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /purchase-orders",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/purchase-orders",
+    "description": "Allowed roles: procurement, admin"
+   }
+  },
+  {
+   "name": "POST /purchase-orders/{id}/submit",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/purchase-orders/:id/submit",
+    "description": "Allowed roles: procurement, admin"
+   }
+  },
+  {
+   "name": "POST /purchase-orders/{id}/cancel",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/purchase-orders/:id/cancel",
+    "description": "Allowed roles: procurement, admin"
+   }
+  },
+  {
+   "name": "GET /approvals",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/approvals",
+    "description": "Allowed roles: manager, finance, admin, procurement"
+   }
+  },
+  {
+   "name": "POST /approvals/{id}/{decision}",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/approvals/:id/:decision",
+    "description": "Allowed roles: manager, finance, admin"
+   }
+  },
+  {
+   "name": "GET /stock",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/stock",
+    "description": "Allowed roles: warehouse, procurement, sales, finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /stock-ledger",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/stock-ledger",
+    "description": "Allowed roles: warehouse, finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /goods-receipts",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/goods-receipts",
+    "description": "Allowed roles: warehouse, procurement, finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /goods-receipts",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}"
+     }
+    ],
+    "url": "{{base}}/goods-receipts",
+    "description": "Allowed roles: warehouse, admin"
+   }
+  },
+  {
+   "name": "POST /goods-receipts/{id}/reverse",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/goods-receipts/:id/reverse",
+    "description": "Allowed roles: warehouse, finance, admin"
+   }
+  },
+  {
+   "name": "GET /bills",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/bills",
+    "description": "Allowed roles: finance, procurement, manager, admin"
+   }
+  },
+  {
+   "name": "POST /bills",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/bills",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "POST /bills/{id}/void",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/bills/:id/void",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /sales-orders",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/sales-orders",
+    "description": "Allowed roles: sales, warehouse, finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /sales-orders/{id}",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/sales-orders/:id",
+    "description": "Allowed roles: sales, warehouse, finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /sales-orders",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/sales-orders",
+    "description": "Allowed roles: sales, admin"
+   }
+  },
+  {
+   "name": "POST /sales-orders/{id}/confirm",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/sales-orders/:id/confirm",
+    "description": "Allowed roles: sales, admin"
+   }
+  },
+  {
+   "name": "POST /shipments",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}"
+     }
+    ],
+    "url": "{{base}}/shipments",
+    "description": "Allowed roles: warehouse, admin"
+   }
+  },
+  {
+   "name": "GET /sales-invoices",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/sales-invoices",
+    "description": "Allowed roles: sales, finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /sales-invoices",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}"
+     }
+    ],
+    "url": "{{base}}/sales-invoices",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /payments",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/payments",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /payments",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}"
+     }
+    ],
+    "url": "{{base}}/payments",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /journal-entries",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/journal-entries",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /journal-entries/{id}",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/journal-entries/:id",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /journal-entries",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/journal-entries",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /periods",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/periods",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /periods/{period}/{action}",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/periods/:period/:action",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "GET /audit",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/audit",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /reports/dashboard",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/dashboard",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "GET /reports/trial-balance",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/trial-balance",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /reports/pnl",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/pnl",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /reports/balance-sheet",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/balance-sheet",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /reports/ar-aging",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/ar-aging",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "GET /reports/ap-aging",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/ap-aging",
+    "description": "Allowed roles: finance, manager, admin, procurement"
+   }
+  },
+  {
+   "name": "GET /reports/stock-valuation",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/stock-valuation",
+    "description": "Allowed roles: warehouse, finance, manager, admin, procurement"
+   }
+  },
+  {
+   "name": "GET /reports/integrity",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/reports/integrity",
+    "description": "Allowed roles: finance, manager, admin"
+   }
+  },
+  {
+   "name": "POST /finance/reconcile",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/finance/reconcile",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "POST /finance/verify-ledger",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/finance/verify-ledger",
+    "description": "Allowed roles: finance, admin"
+   }
+  },
+  {
+   "name": "POST /ai/ask",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/ai/ask",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "POST /ai/{id}/feedback",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/ai/:id/feedback",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "GET /ai/reorder-proposal",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/ai/reorder-proposal",
+    "description": "Allowed roles: any signed-in user"
+   }
+  },
+  {
+   "name": "POST /auth/login",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/login",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  },
+  {
+   "name": "GET /auth/config",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/config",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  },
+  {
+   "name": "POST /auth/demo",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/demo",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  },
+  {
+   "name": "POST /auth/refresh",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/refresh",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  },
+  {
+   "name": "POST /auth/logout",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/logout",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  },
+  {
+   "name": "GET /auth/me",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/auth/me",
+    "description": "Allowed roles: public (me: any signed-in user)"
+   }
+  }
+ ]
+}
